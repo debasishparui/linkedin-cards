@@ -1,0 +1,87 @@
+{
+  "layout": "carousel",
+  "slides": [
+    {
+      "layout": "statement",
+      "eyebrow": "Agentforce \u00b7 Architecture",
+      "headline": "One agent that does everything",
+      "sub": "It demos beautifully. Then it hits production, the edge cases pile up, and nobody can explain why it made a particular decision.",
+      "bar": "The fastest way to fail with Agentforce right now",
+      "italic_word": "everything"
+    },
+    {
+      "layout": "stat",
+      "eyebrow": "Agentforce \u00b7 The problem",
+      "headline": "One agent, four unrelated jobs",
+      "figure": "1",
+      "figure_label": "agent asked to own billing, returns, technical troubleshooting and account changes at once",
+      "support": [
+        "Every change is a regression risk across the entire workflow.",
+        "No way to point an eval at the part that broke."
+      ],
+      "bar": "Which piece failed? Nobody can say.",
+      "italic_word": "four"
+    },
+    {
+      "layout": "binary",
+      "eyebrow": "Agentforce \u00b7 The shift",
+      "headline": "Monolith or orchestrator",
+      "sides": [
+        {
+          "label": "One big agent",
+          "points": [
+            "Demos well, ships badly",
+            "Untestable in pieces",
+            "Every edit risks everything",
+            "Team afraid to touch it"
+          ]
+        },
+        {
+          "label": "Routed specialists",
+          "points": [
+            "Small, focused surface area",
+            "Evals per agent",
+            "Fix one without the other five",
+            "A team can actually own it"
+          ]
+        }
+      ],
+      "bar": "Multi-Agent Orchestration went GA in June 2026",
+      "italic_word": "orchestrator"
+    },
+    {
+      "layout": "sequence",
+      "eyebrow": "Agentforce \u00b7 How it routes",
+      "headline": "What the orchestrator does",
+      "steps": [
+        {
+          "label": "Read the request",
+          "desc": "Atlas reasoning reads intent, urgency and context"
+        },
+        {
+          "label": "Route to a specialist",
+          "desc": "Billing, returns or troubleshooting agent"
+        },
+        {
+          "label": "Test in isolation",
+          "desc": "Point evals at one agent, see exactly where it breaks",
+          "accent": true
+        },
+        {
+          "label": "Reach beyond Salesforce",
+          "desc": "A2A coordinates agents on other platforms"
+        }
+      ],
+      "bar": "The unlock was not smarter AI. It was smaller surface area.",
+      "italic_word": "orchestrator"
+    },
+    {
+      "layout": "statement",
+      "eyebrow": "Agentforce \u00b7 Your turn",
+      "headline": "One agent, or a team of them?",
+      "sub": "A client stalled for months getting one do-everything service agent past QA. Rebuilt as four specialists behind an orchestrator, they shipped the first two in weeks.",
+      "bar": "Where are you landing on this?",
+      "italic_word": "team"
+    }
+  ]
+}
