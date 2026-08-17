@@ -47,6 +47,7 @@ Palette: cream `#faf7f2`, ink `#1c1712`, navy `#032d60`, indigo `#3d35a8`
 | `headline` | Max 8 words, ideally under 6. Auto-wrapped and balanced. |
 | `italic_word` | One word from the headline, set in Fraunces italic indigo. Pick the word carrying the reframe — never a verb or adjective. |
 | `bar` | Bottom navy bar. Under 55 characters. The line you want remembered. |
+| `source` | Optional. Credit line for curation cards, rendered as `Source: <text>` above the bar. Name the author **and** the publication: `"Ben Smith, Salesforce Ben"`. |
 
 ## Layouts
 
