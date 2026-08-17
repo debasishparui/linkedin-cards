@@ -340,10 +340,21 @@ def layout_stat(spec):
 
 def layout_statement(spec):
     out = [txt(M, 126, spec["eyebrow"].upper(), 22, 600, MUTED, ls=5)]
-    lines = wrap(spec["headline"], 96, 700, CW, -3)
+    # measured in Fraunces 400 (weight slot 300), balanced, 3-line budget
+    size, lh, lines = 96, 112, None
+    while size > 60:
+        lines = balanced_wrap(spec["headline"], size, 300, CW, -2)
+        if len(lines) <= 3:
+            break
+        size -= 6
+        lh = int(size * 1.17)
+    if len(lines) > 3:
+        WARNINGS.append(
+            f"headline: needs {len(lines)} lines at minimum size, layout "
+            f"budgets 3 - shorten it")
     sub_lines = balanced_wrap(spec.get("sub", ""), 32, 400, CW - 160)
 
-    head_h = 112 * len(lines)
+    head_h = lh * len(lines)
     sub_h = 46 * len(sub_lines)
     block_h = head_h + 70 + sub_h + 46          # + accent mark
     band_top = 200
@@ -353,8 +364,8 @@ def layout_statement(spec):
     y = band_top + (band_bottom - band_top - block_h) / 2 + 70
 
     for line in lines:
-        out.append(headline_svg(M, y, line, 96, spec.get("italic_word")))
-        y += 112
+        out.append(headline_svg(M, y, line, size, spec.get("italic_word")))
+        y += lh
     y += 12
     out.append(f'<rect x="{M}" y="{y}" width="120" height="6" fill="{INDIGO}"/>')
     y += 58
