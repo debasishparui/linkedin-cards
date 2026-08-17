@@ -248,6 +248,15 @@ def header(spec, headline_size=72, lh=84, top=250, max_lines=2):
 SIGNATURE = "Debasish Parui \u00b7 in/debasishparui"
 
 
+def attribution(text):
+    """Source credit for curation cards. Sits above the bar, same slot as the
+    signature — the two never co-occur (curation cards are single, and the
+    signature is carousel-final-slide only)."""
+    label = f"Source: {text}"
+    size = fit(label, 20, 400, CW, where="source attribution")
+    return txt(M, 1108, label, size, 400, MUTED)
+
+
 def signature():
     """Attribution for slides that may travel alone. Sits above the bar so
     the bar remains the last word."""
@@ -391,7 +400,9 @@ LAYOUTS = {"sequence": layout_sequence, "stat": layout_stat,
 def render(spec):
     svg = LAYOUTS[spec["layout"]](spec)
     extras = page_mark(spec)
-    if spec.get("footer"):
+    if spec.get("source"):
+        extras += "\n" + attribution(spec["source"])
+    elif spec.get("footer"):
         extras += "\n" + signature()
     if extras:
         svg = svg.replace("</svg>", extras + "\n</svg>")
