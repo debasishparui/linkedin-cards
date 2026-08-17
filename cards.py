@@ -346,7 +346,10 @@ def layout_statement(spec):
     head_h = 112 * len(lines)
     sub_h = 46 * len(sub_lines)
     block_h = head_h + 70 + sub_h + 46          # + accent mark
-    band_top, band_bottom = 200, 1140 if spec.get("bar") else H - 120
+    band_top = 200
+    band_bottom = 1140 if spec.get("bar") else H - 120
+    if spec.get("source"):
+        band_bottom -= 60          # reserve the attribution slot at y=1108
     y = band_top + (band_bottom - band_top - block_h) / 2 + 70
 
     for line in lines:
@@ -358,6 +361,10 @@ def layout_statement(spec):
     for line in sub_lines:
         out.append(txt(M, y, line, 32, 400, MUTED))
         y += 46
+    if spec.get("source") and y - 46 > 1060:
+        WARNINGS.append(
+            f"sub: {len(sub_lines)} lines runs into the source attribution - "
+            f"cut roughly {int((y - 46 - 1060) / 46 * 9)} words")
     if spec.get("bar"):
         out.append(bottom_bar(spec["bar"]))
     return shell("\n".join(out))
